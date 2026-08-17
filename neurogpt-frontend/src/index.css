@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --neuro-bg:        #04040a;
+  --neuro-surface:   #0a0a14;
+  --neuro-panel:     #0f0f1e;
+  --neuro-border:    #1a1a30;
+  --neuro-cyan:      #00f5ff;
+  --neuro-purple:    #a855f7;
+  --neuro-pink:      #f472b6;
+  --neuro-green:     #00ff88;
+  --neuro-muted:     #4a4a6a;
+  --neuro-text:      #c8c8e0;
+  --neuro-text-dim:  #6b6b8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--neuro-bg);
+  color: var(--neuro-text);
+  font-family: 'Sora', sans-serif;
+  overflow-x: hidden;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--neuro-surface); }
+::-webkit-scrollbar-thumb { background: var(--neuro-muted); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neuro-cyan); }
+
+/* === Noise texture overlay === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px;
+}
+
+/* === Glass panel === */
+.glass {
+  background: rgba(10, 10, 20, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 245, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(4, 4, 10, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 245, 255, 0.06);
+}
+
+/* === Neon text === */
+.neon-cyan {
+  color: var(--neuro-cyan);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.6), 0 0 30px rgba(0, 245, 255, 0.3);
+}
+
+.neon-purple {
+  color: var(--neuro-purple);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.6), 0 0 30px rgba(168, 85, 247, 0.3);
+}
+
+/* === Grid lines background === */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* === Corner decorations === */
+.corner-box {
+  position: relative;
+}
+.corner-box::before,
+.corner-box::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--neuro-cyan);
+  border-style: solid;
+  opacity: 0.6;
+}
+.corner-box::before {
+  top: 0; left: 0;
+  border-width: 1px 0 0 1px;
+}
+.corner-box::after {
+  bottom: 0; right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* === Gradient text === */
+.gradient-text {
+  background: linear-gradient(135deg, var(--neuro-cyan) 0%, var(--neuro-purple) 50%, var(--neuro-pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* === Scanning line === */
+@keyframes scan-line {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neuro-cyan), transparent);
+  animation: scan-line 4s linear infinite;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* === Orb === */
+@keyframes orb-pulse {
+  0%, 100% {
+    box-shadow: 0 0 40px rgba(0, 245, 255, 0.4),
+                0 0 80px rgba(168, 85, 247, 0.2),
+                inset 0 0 40px rgba(0, 245, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 80px rgba(0, 245, 255, 0.6),
+                0 0 160px rgba(168, 85, 247, 0.3),
+                inset 0 0 60px rgba(0, 245, 255, 0.2);
+  }
+}
+
+@keyframes orb-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes orb-rotate-rev {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+.orb {
+  animation: orb-pulse 3s ease-in-out infinite;
+}
+.orb-ring-1 { animation: orb-rotate 8s linear infinite; }
+.orb-ring-2 { animation: orb-rotate-rev 12s linear infinite; }
+.orb-ring-3 { animation: orb-rotate 20s linear infinite; }
+
+/* === Typing indicator === */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+
+.typing-dot:nth-child(1) { animation: typing-dot 1.2s ease infinite 0s; }
+.typing-dot:nth-child(2) { animation: typing-dot 1.2s ease infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: typing-dot 1.2s ease infinite 0.4s; }
+
+/* === Button === */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(168, 85, 247, 0.1));
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  transition: all 0.3s ease;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.15), rgba(168, 85, 247, 0.15));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover {
+  border-color: rgba(0, 245, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.25), 0 0 60px rgba(0, 245, 255, 0.1);
+}
+
+/* === Waveform === */
+@keyframes wave-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}
+
+.wave-bar { animation: wave-bar 0.8s ease-in-out infinite; }
+.wave-bar:nth-child(1) { animation-delay: 0s; }
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { animation-delay: 0.2s; }
+.wave-bar:nth-child(6) { animation-delay: 0.1s; }
+.wave-bar:nth-child(7) { animation-delay: 0s; }
+
+/* === Cursor blink === */
+@keyframes cursor-blink {
+  0%, 50%  { opacity: 1; }
+  51%, 100%{ opacity: 0; }
+}
+
+.cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--neuro-cyan);
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
+/* === Particle === */
+@keyframes particle-float {
+  0%   { transform: translateY(0px) translateX(0px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-80px) translateX(20px); opacity: 0; }
+}
+
+/* === Section fade-in === */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fade-up 0.6s ease forwards; }
